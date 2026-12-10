@@ -1,0 +1,19 @@
+{
+  "ENCHANTED_GOLD": {"before":{"price":488,"samples":11},"after":{"price":569.75,"samples":12},"quote":{"buyPrice":1343.5,"sellPrice":1029.3,"timeStamp":"2026-12-10T14:11:06.405Z"}},
+  "ENCHANTED_GOLD_BLOCK": {"before":{"price":75226.3,"samples":11},"after":{"price":75532.15,"samples":12},"quote":{"buyPrice":78415.4,"sellPrice":76019.5,"timeStamp":"2026-12-10T14:13:46.455"}},
+  "ENCHANTED_IRON": {"before":{"price":420.6,"samples":11},"after":{"price":413,"samples":12},"quote":{"buyPrice":519.8,"sellPrice":435.4,"timeStamp":"2026-12-10T14:13:46.455"}},
+  "ENCHANTED_QUARTZ": {"before":{"price":655.2,"samples":11},"after":{"price":642.8,"samples":12},"quote":{"buyPrice":858,"sellPrice":600.2,"timeStamp":"2026-12-10T14:13:46.455"}},
+  "ENCHANTED_REDSTONE": {"before":{"price":250.7,"samples":11},"after":{"price":226.4,"samples":12},"quote":{"buyPrice":289.6,"sellPrice":225.1,"timeStamp":"2026-12-10T14:13:26.407Z"}},
+  "ENCHANTED_LAPIS_LAZULI": {"before":{"price":728.2,"samples":11},"after":{"price":527.95,"samples":12},"quote":{"buyPrice":759.9,"sellPrice":580,"timeStamp":"2026-12-10T14:13:26.407Z"}},
+  "ENCHANTED_COPPER_INGOT": {"before":null,"after":{"price":1881,"samples":12},"quote":{"buyPrice":2007.6,"sellPrice":1853.1,"timeStamp":"2026-12-10T14:11:46.403Z"}},
+  "WOLF_TOOTH": {"before":{"price":2140.4,"samples":11},"after":{"price":1067.1,"samples":12},"quote":{"buyPrice":998.5,"sellPrice":800.6,"timeStamp":"2026-12-10T14:14:06.401Z"}},
+  "GOLDEN_TOOTH": {"before":{"price":278385.7,"samples":11},"after":{"price":171953.8,"samples":12},"quote":{"buyPrice":162577.5,"sellPrice":155115.1,"timeStamp":"2026-12-10T14:14:46.401"}},
+  "SHARD_PACKMASTER": {"before":null,"after":{"price":7104841.55,"samples":12},"quote":{"buyPrice":6736430.2,"sellPrice":5804357.9,"timeStamp":"2026-12-10T14:14:06.401Z"}},
+  "SVEN_FRAGMENT": {"before":null,"after":{"price":1345727.55,"samples":12},"quote":{"buyPrice":1299236.2,"sellPrice":638147.8,"timeStamp":"2026-12-10T14:14:46.401"}},
+  "WEAK_WOLF_CATALYST": {"before":{"price":59505,"samples":11},"after":{"price":5002.5,"samples":12},"quote":{"buyPrice":56826.3,"sellPrice":15004.9,"timeStamp":"2026-12-10T14:14:46.401"}},
+  "ENCHANTED_RAW_FISH": {"before":{"price":1062.6,"samples":11},"after":{"price":836.9,"samples":12},"quote":{"buyPrice":1022.3,"sellPrice":845.2,"timeStamp":"2026-12-10T14:14:46.401"}},
+  "GLISTENING_SCALE": {"before":null,"after":{"price":728505.1,"samples":12},"quote":{"buyPrice":803093.9,"sellPrice":728381.4,"timeStamp":"2026-12-10T14:14:46.401"}},
+  "HYDRA_HEART": {"before":null,"after":{"price":188043.55,"samples":12},"quote":{"buyPrice":347881.8,"sellPrice":300006.4,"timeStamp":"2026-12-10T14:13:06.402"}},
+  "GEMSTONE_MIXTURE": {"before":{"price":2023251.3,"samples":11},"after":{"price":2165393.2,"samples":12},"quote":{"buyPrice":2298642,"sellPrice":2252308.1,"timeStamp":"2026-12-10T14:14:46.401"}},
+  "SUMMONING_EYE": {"before":{"price":1212582,"samples":11},"after":{"price":1351542.8,"samples":12},"quote":{"buyPrice":1336000.9,"sellPrice":1300013.5,"timeStamp":"2026-12-10T14:11:46.403Z"}}
+}

@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'December 2026 Hypixel SkyBlock Guides | NotEnoughCoins';
+const description = 'Follow Golemforge, Tier V Sven and fishing progression in the 0.28.0 guide, then see what changed on the Bazaar.';
+const canonical = 'https://notenoughcoins.net/guides/december-2026';
+const headHtml = `<title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website"><meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}">`;
+---
+
+<Base {headHtml}>
+  <main>
+    <div class="site-shell">
+      <section class="hero">
+        <h1>December 2026 guides</h1>
+        <p class="lede">Hypixel SkyBlock 0.28.0 rebuilds early mining and Hub fishing, adds Tier V Sven and changes how several pets upgrade.</p>
+        <div class="button-row">
+          <a class="button secondary" href="/guides">All guides</a>
+          <a class="button secondary" href="/guides/october-2026">October 2026 guides</a>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="december-release">
+        <h2 id="december-release">SkyBlock 0.28.0</h2>
+        <div class="archive-grid">
+          <article class="article-card">
+            <h3><a href="/guides/hypixel-skyblock-0-28-0-update">Golemforge, Tier V Sven and Fishing Guide</a></h3>
+            <p>Progress through the mining chapters, open Packmaster Soul’s vulnerable windows and earn Dolphin upgrades at the Outpost.</p>
+          </article>
+          <article class="article-card">
+            <h3><a href="/market-updates/0-28-0">0.28.0 Market Update</a></h3>
+            <p>Compare launch-week prices and check the latest SkyCofl quotes before trading or crafting.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>
