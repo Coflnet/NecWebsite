@@ -14,6 +14,7 @@ interface Props {
     lede: string;
     datePublished: Date;
     dateModified: Date;
+    dateVerified?: Date;
     patch?: string;
     ogTitle?: string;
     ogDescription?: string;
@@ -33,6 +34,7 @@ interface Props {
 }
 
 const { slug, frontmatter: fm } = Astro.props;
+const verified = fm.dateVerified ?? fm.dateModified;
 const url = `https://notenoughcoins.net/guides/${slug}`;
 const socialImage = fm.featuredImage
   ? new URL(fm.featuredImage.src, 'https://notenoughcoins.net').href
@@ -115,7 +117,8 @@ const headHtml = [
         <p class="article-kicker">{fm.kicker}</p>
         <h1>{fm.title}</h1>
         <p class="article-freshness">
-          Last verified <time datetime={iso(fm.dateModified)}>{human(fm.dateModified)}</time>{
+          {fm.dateVerified && <>Published <time datetime={iso(fm.datePublished)}>{human(fm.datePublished)}</time> · </>}
+          Last verified <time datetime={iso(verified)}>{human(verified)}</time>{
             fm.patch ? ` · Patch ${fm.patch}` : ''
           }
         </p>
