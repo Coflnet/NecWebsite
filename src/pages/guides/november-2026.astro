@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const description = 'November 2026 Hypixel SkyBlock guides covering coins-per-hour rankings and the 0.27.3 market changes for crops and Slayer drops.';
+const headHtml = `<title>November 2026 Hypixel SkyBlock Guides | NotEnoughCoins</title>
+    <meta name="description" content="${description}">
+    <link rel="canonical" href="https://notenoughcoins.net/guides/november-2026">
+    <meta property="og:url" content="https://notenoughcoins.net/guides/november-2026">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="November 2026 Hypixel SkyBlock Guides">
+    <meta property="og:description" content="${description}">
+    <meta property="og:image" content="https://notenoughcoins.net/static/NEC.png">`;
+const bodyHtml = `<main>
+      <div class="site-shell">
+        <section class="hero">
+          <span class="badge">Month archive</span>
+          <h1>November 2026 guides</h1>
+          <p class="lede">Compare the November 16 money-making rankings with crop and Slayer prices from the first days of 0.27.3.</p>
+          <div class="button-row">
+            <a class="button" href="/guides">Back to all guides</a>
+            <a class="button secondary" href="/guides/october-2026">Previous month · October 2026</a>
+            <a class="button secondary" href="/guides/december-2026">Next month · December 2026</a>
+          </div>
+        </section>
+        <section class="section" aria-label="November coverage">
+          <div class="archive-grid">
+            <article class="article-card">
+              <span class="article-meta">2026-11-16 • Money-Making</span>
+              <h2><a href="/guides/money-making-methods-ranked">SkyBlock Money Making Methods Ranked by Coins per Hour</a></h2>
+              <p>Fifteen methods by progression stage, with gear costs and a worked Lunar Moth bait budget.</p>
+            </article>
+            <article class="article-card">
+              <span class="article-meta">2026-12-12 • Market Watch</span>
+              <h2><a href="/guides/hypixel-skyblock-0-27-3-update">Hypixel SkyBlock 0.27.3 Update and Market Report</a></h2>
+              <p>Magic Find and Accessory Bag changes, five Bazaar price moves and a worked comparison of NPC and Bazaar crop sales.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>`;
+---
+
+<Base headHtml={headHtml} bodyHtml={bodyHtml} />
