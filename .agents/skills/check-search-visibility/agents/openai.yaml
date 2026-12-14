@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Search Visibility"
+  short_description: "Test exact queries with Sol, Bing, Google, and another AI"
+  default_prompt: "Use $check-search-visibility to test my exact question across Sol, Bing, Google, and a second AI, then compare the evidence with my article."
