@@ -24,6 +24,8 @@ const guides = defineCollection({
     lede: z.string(),
     datePublished: z.coerce.date(),
     dateModified: z.coerce.date(),
+    /** Editorial verification may precede the publication date. */
+    dateVerified: z.coerce.date().optional(),
     /** Optional game patch this guide was verified against, e.g. "0.25". */
     patch: z.string().optional(),
     ogTitle: z.string().optional(),

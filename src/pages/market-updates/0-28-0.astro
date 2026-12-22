@@ -1,0 +1,259 @@
+---
+import Base from '../../layouts/Base.astro';
+import snapshot from '../../data/market-028.json';
+import {
+  formatCoins, formatPercent, formatQuoteDate, goldenToothTrade, markets, priceChange, utcTimestamp, watchlist,
+  type BazaarQuote, type MarketSnapshot,
+} from '../../lib/market-028';
+
+const title = 'SkyBlock 0.28.0 Market Update | NotEnoughCoins';
+const description = 'See what moved after SkyBlock 0.28.0, where to earn coins in Wolf Slayer, mining and fishing, and which money-making routes got harder. Includes SkyCofl Bazaar prices.';
+const canonical = 'https://notenoughcoins.net/market-updates/0-28-0';
+const guideSlug = 'hypixel-skyblock-0-28-0-update';
+const cover = `/static/guides/${guideSlug}`;
+const headHtml = `<title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website"><meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}">
+<meta property="og:image" content="https://notenoughcoins.net${cover}.webp">`;
+const wiki = 'https://hypixelskyblock.minecraft.wiki/w/';
+const changelog = `${wiki}Changelog/2026/December_8`;
+const releaseVideo = 'https://www.youtube.com/watch?v=lGPaCW6dWSs';
+const records: Record<string, MarketSnapshot> = snapshot;
+const items = watchlist.map((item) => {
+  const data = records[item.tag];
+  return { ...item, ...data, change: priceChange(data), added: 'added' in item };
+});
+const quotes = new Map<string, BazaarQuote>(items.flatMap(({ tag, quote }) => quote ? [[tag, quote]] : []));
+const craft = goldenToothTrade(quotes);
+const movers = items.filter((item) => item.change !== null).sort((a, b) => b.change! - a.change!);
+const rising = movers.find((item) => item.change! > 0);
+const falling = movers.findLast((item) => item.change! < 0);
+---
+
+<Base {headHtml}>
+  <main class="site-shell market-page">
+    <header class="market-hero">
+      <div>
+        <p class="market-kicker">Hypixel SkyBlock · <time datetime="2026-12-08">8 December 2026</time></p>
+        <h1>SkyBlock 0.28.0<br />Market Update</h1>
+        <p class="market-lede">Tier V Sven opened a new route to rare drops, the Fishing Outpost gained its own bait economy, and several pure ores yield less. See how the affected Bazaar items traded in the first full day after release.</p>
+        <nav class="market-jumps" aria-label="On this page">
+          <a class="button" href="#what-shifted">What shifted</a>
+          <a class="button secondary" href="#new-earnings">New earnings</a>
+          <a class="button secondary" href="#what-got-harder">What got harder</a>
+        </nav>
+        <p class="market-companion"><a href={`/guides/${guideSlug}`}>Read the 0.28.0 progression guide</a></p>
+      </div>
+      <div class="market-hero-side">
+        <img
+          class="market-cover"
+          src={`${cover}-640.webp`}
+          srcset={`${cover}-640.webp 640w, ${cover}-960.webp 960w, ${cover}-1280.webp 1280w`}
+          sizes="(max-width: 760px) calc(100vw - 5rem), 310px"
+          alt="A blocky miner inspects a copper vein by lantern light beside a minecart at a Golemforge-inspired outpost."
+          width="1672"
+          height="941"
+          decoding="async"
+        />
+        <aside class="launch-moves" aria-label="Largest launch-week moves on the watchlist">
+          <p class="market-kicker">Bazaar · 7–9 December</p>
+          {rising && <a href={`#item-${rising.tag}`}><span>Largest rise</span><strong class="positive">{formatPercent(rising.change!)}</strong><span>{rising.name}</span></a>}
+          {falling && <a href={`#item-${falling.tag}`}><span>Largest fall</span><strong class="negative">{formatPercent(falling.change!)}</strong><span>{falling.name}</span></a>}
+        </aside>
+      </div>
+    </header>
+
+    <section class="market-section" id="what-shifted" aria-labelledby="shift-title">
+      <h2 id="shift-title">What shifted</h2>
+      <p class="section-intro">Wolf Tooth fell 50.1% and Golden Tooth fell 38.2%. Enchanted Redstone Dust and Lapis Lazuli also fell as their pure ores gained base drops. Enchanted Gold Block barely moved (+0.4%) despite the rise in ingots.</p>
+      <div class="market-toolbar" data-market-controls hidden>
+        <label for="market-filter">Market
+          <select id="market-filter" aria-controls="market-table">
+            <option value="">All markets</option>
+            {markets.map((market) => <option value={market}>{market}</option>)}
+          </select>
+        </label>
+        <button class="button secondary" type="button" data-refresh>Refresh quotes</button>
+      </div>
+      <p class="quote-status" data-quote-status role="status" hidden></p>
+      <div class="market-table-frame" role="region" aria-label="Bazaar watchlist" tabindex="0">
+        <table id="market-table">
+          <caption class="market-sr-only">Bazaar launch comparison and latest available prices per item, in coins</caption>
+          <thead>
+            <tr>
+              <th scope="col">Bazaar item</th>
+              <th scope="col">7 Dec sell</th>
+              <th scope="col">9 Dec sell</th>
+              <th scope="col">Change</th>
+              <th scope="col">Last buy quote</th>
+              <th scope="col">Last sell quote</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map(({ tag, name, market, before, after, change, quote, added }) => (
+              <tr id={`item-${tag}`} data-item={tag} data-market={market} data-quote={quote ? JSON.stringify(quote) : undefined}>
+                <th scope="row"><a href={`https://sky.coflnet.com/item/${tag}`}>{name}</a><span class="table-meta">{market}</span></th>
+                <td>{formatCoins(before?.price)}</td>
+                <td>{formatCoins(after?.price)}</td>
+                <td class:list={['change', { positive: change !== null && change > 0, negative: change !== null && change < 0 }]}>
+                  {change === null ? (added && !before ? 'New' : '—') : formatPercent(change)}
+                </td>
+                <td data-buy>{formatCoins(quote?.buyPrice || null)}</td>
+                <td><span data-sell>{formatCoins(quote?.sellPrice || null)}</span>
+                  <time class="table-meta" data-quote-time datetime={quote ? utcTimestamp(quote.timeStamp) : undefined}>{quote ? formatQuoteDate(quote.timeStamp) : 'Quote unavailable'}</time>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details class="market-method">
+        <summary>How prices are compared</summary>
+        <p>Each launch price is the median of available two-hour SkyCofl instant-sell quotes before tax on 7 or 9 December 2026 UTC. The 8 December release day is excluded. Percentage changes require at least six usable samples on each day. Launch items without a pre-release price are marked “New”.</p>
+        <p>Buy and sell quotes are the prices for immediately buying and selling one unit. Prices can move between quotes and larger trades can fill across several price levels. The comparison measures price changes around the release. <a href="https://sky.coflnet.com/data">Market data from SkyCofl</a>.</p>
+      </details>
+    </section>
+
+    <section class="market-section" id="new-earnings" aria-labelledby="earnings-title">
+      <h2 id="earnings-title">New ways to earn</h2>
+      <div class="route-grid">
+        <article class="card route">
+          <p class="market-kicker">Wolf Slayer</p>
+          <h3>Sell Slayer Fragments and Tier V drops</h3>
+          <p>Packmaster Soul is the new Tier V Sven. The Packmaster Shard unlocks an attribute that lets Tier IV and V Slayer minibosses drop upgrade fragments across Slayer types. Plasma Nucleus moved from Darker Auctions to Tier V Wolf Slayer.</p>
+          <p>Tier V requires Combat 25 and Wolf Slayer 7, and costs 100,000 coins to start. For a repeatable route, price the fragments you get and subtract quest costs over a timed run. Value a Plasma Nucleus using completed sales.</p>
+          <p class="route-links"><a href={`${wiki}Sven_Packmaster#Spawning`}>Tier V requirements</a> · <a href={`${wiki}Upgrade_Fragments`}>Fragment rules</a> · <a href="https://sky.coflnet.com/item/PLASMA_NUCLEUS">Plasma Nucleus sales</a> · <a href={`${changelog}#Wolf_Slayer_LVL_8`}>Release notes</a></p>
+        </article>
+        <article class="card route">
+          <p class="market-kicker">Mining</p>
+          <h3>Gather copper for progression crafts</h3>
+          <p>Golemforge adds a Copper Ingot collection with the Autostep Talisman, Oxidizing Substance and Pocket Lightning Rods. Gather copper while unlocking the collection and compare the Bazaar exits for raw and enchanted stock before compacting it.</p>
+          <p>The NPC pays 0.5 coins per raw ingot. Use a short mining run and the Bazaar sell quote to estimate what your setup can earn.</p>
+          <p class="route-links"><a href={`${changelog}#%E2%9E%A5_Golemforge`}>Copper changes</a> · <a href="https://sky.coflnet.com/item/COPPER_INGOT">Raw copper prices</a></p>
+        </article>
+        <article class="card route">
+          <p class="market-kicker">Fishing</p>
+          <h3>Sell Outpost drops and bait inputs</h3>
+          <p>Hub Guardians drop Glistening Scales and Water Hydras drop Hydra Hearts. Both go into Whale Bait Boxes with Enchanted Raw Cod. The cod also goes into several other bait boxes and Flying Fish Pet rarity upgrades.</p>
+          <p>Compare selling the ingredients with selling the resulting bait. One box opens into 160 units, so check whether that quantity can sell at the price you see.</p>
+          <p class="route-links"><a href={`${changelog}#%E2%9E%A5_Bait_Boxes`}>Bait recipes</a> · <a href={`${wiki}Fishing_Outpost`}>Fishing Outpost</a></p>
+        </article>
+        <article class="card route">
+          <p class="market-kicker">Pets</p>
+          <h3>Price pet upgrades before taking them to the AH</h3>
+          <p>Pet Growth replaces Pet Luck and increases pet XP gain. Several pets now drop at Common and use materials for rarity upgrades. Scatha upgrades use Gemstone Mixture, while Hound upgrades use Weak Wolf Catalysts.</p>
+          <p>Compare completed sales of pets at matching rarities and levels with the cost of the upgrade, its coin fee and your levelling time.</p>
+          <p class="route-links"><a href={`${changelog}#%E2%9E%A5_Pet_Changes`}>Pet upgrade costs</a> · <a href="https://sky.coflnet.com/item/PET_SCATHA">Scatha sale history</a></p>
+        </article>
+      </div>
+
+      <article class="card craft" aria-labelledby="craft-title">
+        <div>
+          <h3 id="craft-title">Golden Tooth craft trade</h3>
+          <p>Buy 32 Enchanted Gold Ingots and 128 Wolf Teeth, then sell one Golden Tooth. Estimate uses instant quotes and the standard 1.25% Bazaar tax, before slippage.</p>
+          <p class="route-links"><a href={`${wiki}Golden_Tooth#Crafting`}>Recipe and unlock</a> · <a href={`${wiki}Bazaar#Mechanics`}>Bazaar tax</a></p>
+        </div>
+        <dl aria-live="polite" data-craft>
+          <div><dt>Inputs</dt><dd data-cost>{formatCoins(craft?.cost)}</dd></div>
+          <div><dt>Sale after tax</dt><dd data-proceeds>{formatCoins(craft?.proceeds)}</dd></div>
+          <div><dt>Net coins per craft</dt><dd data-net class:list={{ positive: craft && craft.net > 0, negative: craft && craft.net < 0 }}>{formatCoins(craft?.net)}</dd></div>
+        </dl>
+        <p class="craft-note" data-craft-note hidden={!!craft}>This estimate needs all three quotes from the same five-minute window.</p>
+      </article>
+    </section>
+
+    <section class="market-section" id="what-got-harder" aria-labelledby="harder-title">
+      <h2 id="harder-title">What got harder</h2>
+      <div class="route-grid risks">
+        <article class="card route">
+          <h3>Pure gold and quartz routes need more blocks</h3>
+          <p>Pure gold, iron, coal, emerald, diamond and quartz went from five base drops per block to four. At the same speed and Fortune, a route that depends on one of those ores needs about 25% more blocks for the same output. Pure redstone and lapis gained base drops, and sand gives one Mining XP per block, down from three.</p>
+          <p class="route-links"><a href={`${changelog}#%E2%9E%A5_Other_Changes`}>Ore yields and sand changes</a></p>
+        </article>
+        <article class="card route">
+          <h3>Sven carries more spawn time and launch variance</h3>
+          <p>Tier IV Sven now takes 10,000 Combat XP to spawn, up from 3,000, and the original tiers received new attacks. The launch notes also said the Wolf Slayer RNG Meter would start disabled. Re-time your own spawn and kill cycle before using an old coins-per-hour estimate.</p>
+          <p class="route-links"><a href={`${changelog}#%E2%96%BA_T5_Wolf_Slayer`}>Wolf Slayer release notes</a></p>
+        </article>
+        <article class="card route">
+          <h3>Hub fishing has a speed ceiling</h3>
+          <p>The Hub now caps Fishing Speed at 100. Extra speed above that ceiling cannot make the Outpost bait route faster. The Rod of the Sea line gained Treasure Chance and has costlier recipes, so price the whole upgrade before buying its materials.</p>
+          <p class="route-links"><a href={`${changelog}#%E2%9E%A5_Hub_Changes`}>Hub fishing changes</a></p>
+        </article>
+        <article class="card route">
+          <h3>Old Clover Helmet pricing lost its reference point</h3>
+          <p>0.28 disabled existing Clover Helmets. Owners can exchange one through <code>/reclaim</code> for a High Class Archfiend Helmet, Four-Leaf Clover and Clover Crown Skin. If you hold one, check the three items individually when valuing the exchange.</p>
+          <p class="route-links"><a href={`${changelog}#%E2%96%BA_Clover_Helmet_Rework`}>Clover Helmet rework</a></p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="market-sources">
+      <a href={changelog}>8 December Wiki changelog</a>
+      <a href={releaseVideo}>Derailious’s release walkthrough</a>
+      <a href="https://sky.coflnet.com/data">SkyCofl market data</a>
+    </footer>
+  </main>
+</Base>
+
+<script src="../../scripts/market-quotes.ts"></script>
+
+<style>
+  .market-page { padding-block: 2rem 3rem; }
+  .market-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.38fr); gap: 2rem; align-items: end; padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--border); border-radius: var(--radius); background: linear-gradient(130deg, #162440, #111a34 65%, #192747); }
+  .market-kicker { color: var(--link); margin: 0 0 0.8rem; font-size: 0.82rem; font-weight: 700; }
+  .market-lede { font-size: clamp(1rem, 1.9vw, 1.2rem); max-width: 39rem; }
+  .market-jumps, .market-sources { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .market-companion { margin: 0.85rem 0 0; }
+  .market-hero-side { display: grid; gap: 1rem; }
+  .market-cover { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 0.85rem; }
+  .launch-moves a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.2rem 0.75rem; border-top: 1px solid var(--border); padding-block: 0.85rem; text-decoration: none; }
+  .launch-moves a:hover span:last-child, .launch-moves a:focus-visible span:last-child { text-decoration: underline; }
+  .launch-moves a span:first-child { color: var(--muted); font-size: 0.85rem; }
+  .launch-moves a strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .launch-moves a span:last-child { grid-column: 1 / -1; color: var(--text); }
+  .market-section { margin-top: 3.25rem; scroll-margin-top: 8rem; }
+  .section-intro { margin: 0 0 1.1rem; }
+  .market-toolbar { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.8rem; }
+  .market-toolbar[hidden] { display: none; }
+  .market-toolbar label { display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.85rem; }
+  .market-toolbar select { background: #162440; color: var(--text); border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.6rem; font: inherit; }
+  .market-toolbar button { font: inherit; cursor: pointer; }
+  .market-toolbar button:disabled { opacity: 0.65; cursor: wait; }
+  .quote-status { margin: 0 0 0.75rem; }
+  .market-table-frame { overflow-x: auto; border: 1px solid var(--border); border-radius: 1.1rem; background: #101a33; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.75rem 1rem; text-align: right; white-space: nowrap; }
+  thead { font-size: 0.85rem; color: var(--muted); background: #172541; }
+  th:first-child { text-align: left; }
+  tbody th { font-weight: 600; }
+  tbody tr { border-top: 1px solid var(--border); scroll-margin-top: 9rem; }
+  tbody tr:target { background: #263b52; }
+  tbody tr:nth-child(even):not(:target) { background: #131f38; }
+  .table-meta { display: block; color: var(--muted); font-weight: 400; font-size: 0.75rem; margin-top: 0.2rem; }
+  .change { font-weight: 650; }
+  .positive { color: #8bf0bb; }
+  .negative { color: #ffaba6; }
+  .market-method, .route-links, .craft-note { color: var(--muted); font-size: 0.9rem; }
+  .market-method { margin-top: 0.8rem; }
+  .market-method summary { cursor: pointer; width: fit-content; color: var(--link); }
+  .market-method p { margin: 0.5rem 0; max-width: 52rem; }
+  .route-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .route { border-top: 2px solid #498676; }
+  .risks .route { border-top-color: #ba866b; }
+  .route p, .craft p { margin: 0 0 0.75rem; }
+  .route .market-kicker { margin-bottom: 0.4rem; }
+  .route-links { overflow-wrap: anywhere; }
+  .craft { display: grid; grid-template-columns: 1fr 0.85fr; gap: 0.8rem 2rem; align-items: center; margin-top: 1rem; }
+  .craft dl { margin: 0; }
+  .craft dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--border); }
+  .craft dl dt { color: var(--muted); }
+  .craft dl dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+  .craft-note { grid-column: 1 / -1; }
+  .market-sources { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); column-gap: 1.5rem; }
+  .market-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .market-hero, .route-grid, .craft { grid-template-columns: 1fr; }
+    .market-section { scroll-margin-top: 10rem; }
+  }
+</style>
